@@ -69,78 +69,91 @@ export default function Register() {
         }
     };
 
+    const inputClass =
+        "w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 mt-1 text-sm text-slate-700 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-indigo-100 focus:border-indigo-300 transition";
+
+    const labelClass = "text-sm font-medium text-slate-600";
+
     return (
-        <div className="min-h-screen flex items-center justify-center bg-gray-100">
+        <div className="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
 
             <form
                 onSubmit={handleSubmit}
-                className="bg-white shadow rounded-lg p-6 w-full max-w-sm"
+                className="bg-white border border-slate-200 shadow-sm rounded-2xl p-8 w-full max-w-sm"
             >
-                <h1 className="text-2xl font-bold mb-6 text-center">
-                    Register
-                </h1>
+                <div className="flex flex-col items-center mb-8">
+                    <span className="w-3 h-3 rounded-full bg-indigo-400 mb-3" />
+
+                    <h1 className="text-2xl font-bold text-slate-800">
+                        Buat akun baru
+                    </h1>
+
+                    <p className="text-sm text-slate-400 mt-1">
+                        Gabung dan mulai berbagi momenmu
+                    </p>
+                </div>
 
                 <div className="mb-4">
-                    <label>Nama lengkap</label>
+                    <label className={labelClass}>Nama lengkap</label>
 
                     <input
                         type="text"
                         name="name"
                         value={form.name}
                         onChange={handleChange}
-                        className="w-full border rounded p-2 mt-1"
+                        className={inputClass}
                         placeholder="Masukkan nama lengkap"
                     />
                 </div>
 
                 <div className="mb-4">
-                    <label>Username</label>
+                    <label className={labelClass}>Username</label>
 
                     <input
                         type="text"
                         name="username"
                         value={form.username}
                         onChange={handleChange}
-                        className="w-full border rounded p-2 mt-1"
+                        className={inputClass}
                         placeholder="Masukkan username"
                     />
                 </div>
 
                 <div className="mb-4">
-                    <label>Email</label>
+                    <label className={labelClass}>Email</label>
 
                     <input
                         type="email"
                         name="email"
                         value={form.email}
                         onChange={handleChange}
-                        className="w-full border rounded p-2 mt-1"
+                        className={inputClass}
                         placeholder="Masukkan email"
                     />
                 </div>
 
                 <div className="mb-4">
-                    <label>Password</label>
+                    <label className={labelClass}>Password</label>
 
                     <input
                         type="password"
                         name="password"
                         value={form.password}
                         onChange={handleChange}
-                        className="w-full border rounded p-2 mt-1"
+                        className={inputClass}
                         placeholder="Masukkan password"
                     />
                 </div>
 
-                <div className="mb-5">
-                    <label>Konfirmasi password</label>
+                <div className="mb-6">
+                    <label className={labelClass}>Konfirmasi password</label>
 
                     <input
                         type="password"
                         name="password_confirmation"
                         value={form.password_confirmation}
                         onChange={handleChange}
-                        className="w-full border rounded p-2 mt-1"
+                        className={inputClass}
                         placeholder="Ulangi password"
                     />
                 </div>
@@ -148,16 +161,16 @@ export default function Register() {
                 <button
                     type="submit"
                     disabled={loading}
-                    className="w-full bg-blue-600 text-white rounded p-2 hover:bg-blue-700"
+                    className="w-full bg-indigo-500 text-white font-medium rounded-lg py-2.5 hover:bg-indigo-600 disabled:bg-indigo-300 disabled:cursor-not-allowed transition"
                 >
-                    {loading ? "Loading..." : "Register"}
+                    {loading ? "Memproses..." : "Register"}
                 </button>
 
-                <p className="text-center mt-4 text-sm">
+                <p className="text-center mt-5 text-sm text-slate-500">
                     Sudah punya akun?{" "}
                     <Link
                         to="/"
-                        className="text-blue-600"
+                        className="text-indigo-500 font-medium hover:text-indigo-600"
                     >
                         Login
                     </Link>
@@ -168,3 +181,4 @@ export default function Register() {
         </div>
     );
 }
+    

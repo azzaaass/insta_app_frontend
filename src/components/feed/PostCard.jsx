@@ -8,22 +8,22 @@ export default function PostCard({ post, onLike }) {
 
   return (
     <>
-      <div className="bg-white border rounded-xl overflow-hidden shadow-sm max-w-xl mx-auto">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm max-w-xl mx-auto">
         {/* Header */}
         <div className="flex items-center justify-between p-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center font-bold">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-100 to-purple-100 text-indigo-500 flex items-center justify-center font-semibold">
               {post.user.name.charAt(0).toUpperCase()}
             </div>
 
             <div>
-              <p className="font-semibold">{post.user.username}</p>
+              <p className="font-semibold text-slate-800">{post.user.username}</p>
 
-              <p className="text-xs text-gray-500">{post.user.name}</p>
+              <p className="text-xs text-slate-400">{post.user.name}</p>
             </div>
           </div>
 
-          <button>
+          <button className="text-slate-400 hover:text-slate-600 transition">
             <FaEllipsisH />
           </button>
         </div>
@@ -41,10 +41,10 @@ export default function PostCard({ post, onLike }) {
             {/* Like */}
             <button
               onClick={() => onLike(post.id)}
-              className="flex items-center gap-2 hover:text-red-500 transition"
+              className="flex items-center gap-2 text-slate-500 hover:text-rose-400 transition"
             >
               {post.is_liked ? (
-                <FaHeart className="text-red-500 text-2xl" />
+                <FaHeart className="text-rose-400 text-2xl" />
               ) : (
                 <FaRegHeart className="text-2xl" />
               )}
@@ -55,7 +55,7 @@ export default function PostCard({ post, onLike }) {
             {/* Comment */}
             <button
               onClick={() => setOpenComment(true)}
-              className="flex items-center gap-2 hover:text-blue-500 transition"
+              className="flex items-center gap-2 text-slate-500 hover:text-indigo-400 transition"
             >
               <FaRegComment className="text-2xl" />
 
@@ -64,8 +64,8 @@ export default function PostCard({ post, onLike }) {
           </div>
 
           {/* Caption */}
-          <p className="text-sm leading-6">
-            <span className="font-semibold">{post.user.username}</span>{" "}
+          <p className="text-sm leading-6 text-slate-600">
+            <span className="font-semibold text-slate-800">{post.user.username}</span>{" "}
             {post.caption}
           </p>
         </div>

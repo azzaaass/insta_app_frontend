@@ -1,10 +1,5 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import {
-  FaHome,
-  FaPlusSquare,
-  FaUserCircle,
-  FaSignOutAlt,
-} from "react-icons/fa";
+import { FaHome, FaPlusSquare, FaUserCircle, FaSignOutAlt } from "react-icons/fa";
 import Swal from "sweetalert2";
 
 import authService from "../services/authService";
@@ -13,8 +8,10 @@ export default function Sidebar() {
   const navigate = useNavigate();
 
   const menuClass = ({ isActive }) =>
-    `flex items-center gap-3 px-4 py-3 rounded-lg transition ${
-      isActive ? "bg-gray-100 font-semibold" : "hover:bg-gray-100"
+    `flex items-center gap-3 px-4 py-3 rounded-xl transition ${
+      isActive
+        ? "bg-indigo-50 text-indigo-600 font-semibold"
+        : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
     }`;
 
   const handleLogout = async () => {
@@ -25,7 +22,8 @@ export default function Sidebar() {
       showCancelButton: true,
       confirmButtonText: "Keluar",
       cancelButtonText: "Batal",
-      confirmButtonColor: "#dc2626",
+      confirmButtonColor: "#fb7185",
+      cancelButtonColor: "#e2e8f0",
     });
 
     if (!confirm.isConfirmed) return;
@@ -43,33 +41,38 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="w-64 h-screen border-r bg-white p-6 fixed flex flex-col">
-      <h1 className="text-3xl font-bold mb-10">InstaApp</h1>
+    <aside className="w-64 h-screen border-r border-slate-200 bg-white p-6 fixed flex flex-col">
+      <h1 className="text-2xl font-bold mb-10 text-slate-800 flex items-center gap-2">
+        <span className="w-2.5 h-2.5 rounded-full bg-indigo-400" />
+        InstaApp
+      </h1>
 
-      <nav className="space-y-2 flex-1">
+      <nav className="space-y-1 flex-1">
         <NavLink to="/home" className={menuClass}>
-          <FaHome size={22} />
+          <FaHome size={20} />
           Home
         </NavLink>
 
         <NavLink to="/create-post" className={menuClass}>
-          <FaPlusSquare size={22} />
+          <FaPlusSquare size={20} />
           Create
         </NavLink>
 
         <NavLink to="/profile" className={menuClass}>
-          <FaUserCircle size={22} />
+          <FaUserCircle size={20} />
           Profile
         </NavLink>
       </nav>
 
       <button
         onClick={handleLogout}
-        className="flex items-center gap-3 px-4 py-3 rounded-lg text-red-600 hover:bg-red-50 transition"
+        className="flex items-center gap-3 px-4 py-3 rounded-xl text-rose-400 hover:bg-rose-50 hover:text-rose-500 transition"
       >
-        <FaSignOutAlt size={22} />
+        <FaSignOutAlt size={20} />
         Logout
       </button>
     </aside>
   );
 }
+
+
