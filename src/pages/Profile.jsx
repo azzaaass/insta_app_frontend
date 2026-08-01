@@ -1,17 +1,18 @@
 import { useEffect, useState } from "react";
-import { FaHeart, FaComment, FaRegImages } from "react-icons/fa";
+import { FaHeart, FaComment, FaRegImages, FaTrash } from "react-icons/fa";
 import Swal from "sweetalert2";
 
 import MainLayout from "../layouts/MainLayout";
 import userService from "../services/userService";
+import postService from "../services/postService";
 import CommentModal from "../components/feed/CommentModal";
-// import { resolveImageUrl } from "../utils/image";
 
 export default function Profile() {
     const [user, setUser] = useState(null);
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [selectedPost, setSelectedPost] = useState(null);
+    const [deletingId, setDeletingId] = useState(null);
 
     useEffect(() => {
         loadProfile();
@@ -38,6 +39,52 @@ export default function Profile() {
             });
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleDeletePost = async (e, post) => {
+        e.stopPropagation();
+
+        const confirm = await Swal.fire({
+            icon: "warning",
+            title: "Hapus postingan?",
+            text: "Postingan yang sudah dihapus tidak bisa dikembalikan.",
+            showCancelButton: true,
+            confirmButtonText: "Hapus",
+            cancelButtonText: "Batal",
+            confirmButtonColor: "#dc2626",
+        });
+
+        if (!confirm.isConfirmed) return;
+
+        try {
+            setDeletingId(post.id);
+
+            await postService.deletePost(post.id);
+
+            setPosts((prev) => prev.filter((p) => p.id !== post.id));
+
+            if (selectedPost?.id === post.id) {
+                setSelectedPost(null);
+            }
+
+            Swal.fire({
+                icon: "success",
+                title: "Berhasil",
+                text: "Postingan telah dihapus.",
+                timer: 1200,
+                showConfirmButton: false,
+            });
+        } catch (error) {
+            console.error(error);
+
+            Swal.fire({
+                icon: "error",
+                title: "Gagal menghapus",
+                text: error.response?.data?.message ?? "Terjadi kesalahan.",
+            });
+        } finally {
+            setDeletingId(null);
         }
     };
 
@@ -91,13 +138,13 @@ export default function Profile() {
                 ) : (
                     <div className="grid grid-cols-3 gap-1">
                         {posts.map((post) => (
-                            <button
+                            <div
                                 key={post.id}
                                 onClick={() => setSelectedPost(post)}
-                                className="relative group aspect-square overflow-hidden"
+                                className="relative group aspect-square overflow-hidden cursor-pointer"
                             >
                                 <img
-                                    src={`${post.image}`}
+                                    src={post.image}
                                     alt={post.caption}
                                     className="w-full h-full object-cover"
                                 />
@@ -113,7 +160,16 @@ export default function Profile() {
                                         <span>{post.comments_count}</span>
                                     </div>
                                 </div>
-                            </button>
+
+                                <button
+                                    onClick={(e) => handleDeletePost(e, post)}
+                                    disabled={deletingId === post.id}
+                                    title="Hapus postingan"
+                                    className="absolute top-2 right-2 bg-black/60 text-white rounded-full p-2 opacity-0 group-hover:opacity-100 hover:bg-red-600 transition disabled:opacity-60"
+                                >
+                                    <FaTrash size={14} />
+                                </button>
+                            </div>
                         ))}
                     </div>
                 )}
