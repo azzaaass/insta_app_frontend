@@ -30,6 +30,7 @@ export default function Login() {
             const response = await authService.login(form);
 
             sessionStorage.setItem("token", response.data.token);
+            localStorage.setItem("user", JSON.stringify(response.data.user));
 
             Swal.fire({
                 icon: "success",
