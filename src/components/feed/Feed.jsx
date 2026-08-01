@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import postService from "../../services/postService";
 import PostCard from "./PostCard";
+import PostCardSkeleton from "./PostCardSkeleton";
 
 export default function Feed() {
 
@@ -44,7 +45,21 @@ export default function Feed() {
 };
 
     if (loading) {
-        return <p>Loading...</p>;
+        return (
+            <div className="space-y-8">
+                <PostCardSkeleton />
+                <PostCardSkeleton />
+                <PostCardSkeleton />
+            </div>
+        );
+    }
+
+    if (posts.length === 0) {
+        return (
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm max-w-xl mx-auto p-10 text-center text-slate-400">
+                Belum ada postingan di feed.
+            </div>
+        );
     }
 
     return (

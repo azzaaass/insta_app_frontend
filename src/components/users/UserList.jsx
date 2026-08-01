@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import userService from "../../services/userService";
 import UserItem from "./UserItem";
+import UserItemSkeleton from "./UserItemSkeleton";
 
 export default function UserList() {
 
@@ -28,25 +29,35 @@ export default function UserList() {
 
     if (loading) {
         return (
-            <div className="bg-white border rounded-lg p-5">
-                Loading...
+            <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+                <div className="font-bold text-lg mb-4 text-slate-800">
+                    Pengguna
+                </div>
+
+                <UserItemSkeleton />
+                <UserItemSkeleton />
+                <UserItemSkeleton />
             </div>
         );
     }
 
     return (
-        <div className="bg-white border rounded-lg p-5">
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
 
-            <h2 className="font-bold text-lg mb-4">
+            <h2 className="font-bold text-lg mb-4 text-slate-800">
                 Pengguna
             </h2>
 
-            {users.map((user) => (
-                <UserItem
-                    key={user.id}
-                    user={user}
-                />
-            ))}
+            {users.length === 0 ? (
+                <p className="text-sm text-slate-400">Belum ada pengguna lain.</p>
+            ) : (
+                users.map((user) => (
+                    <UserItem
+                        key={user.id}
+                        user={user}
+                    />
+                ))
+            )}
 
         </div>
     );
