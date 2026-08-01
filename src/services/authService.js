@@ -9,8 +9,9 @@ const me = () => api.get("/me");
 const logout = () => api.post("/logout");
 
 export default {
-    login,
-    register,
-    me,
-    logout,
+  login,
+  register,
+  me,
+  logout,
 };
+    
